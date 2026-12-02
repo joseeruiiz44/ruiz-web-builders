@@ -10,10 +10,7 @@
 .intro-name{margin-top:22px;font:500 12px var(--sans);letter-spacing:5px;color:var(--white);opacity:0;animation:intro-fade .8s 1s ease forwards}
 .intro-name b{color:var(--gold2);font-weight:500}
 .intro-tagline{margin:17px 0 0;font-size:9px;letter-spacing:3px;color:#a39d91;opacity:0;animation:intro-fade .8s 1.35s ease forwards}
-.intro-skip{position:absolute;right:7%;bottom:7%;border:1px solid #c9a45c55;background:transparent;color:#c9a45c;padding:11px 15px;font:600 9px var(--sans);letter-spacing:1.5px;cursor:pointer;opacity:0;animation:intro-fade .5s 1.1s ease forwards}
-.intro-skip:hover{background:#c9a45c18;color:var(--gold2)}
-.intro-skip span{margin-left:8px}
 @keyframes intro-line-in{to{width:100%}}
 @keyframes intro-rise{to{opacity:1;transform:translateY(0)}}
 @keyframes intro-fade{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.intro-line,.intro-monogram,.intro-name,.intro-tagline,.intro-skip{animation:none!important;opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.intro-line,.intro-monogram,.intro-name,.intro-tagline{animation:none!important;opacity:1!important;transform:none!important}}
