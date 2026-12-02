@@ -9,9 +9,36 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   menu.setAttribute("aria-expanded", "false");
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("inquiry").addEventListener("submit", event => {
+const inquiry = document.getElementById("inquiry");
+const status = document.getElementById("status");
+inquiry.addEventListener("submit", async event => {
   event.preventDefault();
-  document.getElementById("status").textContent = "Thank you. This form is a preview; email delivery must be connected before accepting live inquiries.";
+  const button = inquiry.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = "Sending...";
+  status.textContent = "Sending your inquiry...";
+  try {
+    const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        service_id: "service_8bf69s2",
+        template_id: "template_g6ckecf",
+        user_id: "QD9Qbio8rNjyWvMvH",
+        template_params: Object.fromEntries(new FormData(inquiry))
+      })
+    });
+    if (!response.ok) throw new Error("Email service returned " + response.status);
+    status.textContent = "Thank you! Your inquiry has been submitted successfully.";
+    inquiry.reset();
+  } catch (error) {
+    console.error("Inquiry delivery failed:", error);
+    status.textContent = "Your inquiry could not be sent. Please try again or contact us directly by email.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send inquiry ↗";
+  }
 });
 
 const introScreen = document.getElementById("intro-screen");
