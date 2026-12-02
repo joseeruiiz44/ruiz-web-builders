@@ -1,3 +1,13 @@
+const spanish = document.documentElement.lang === "es";
+const tr = (en, es) => spanish ? es : en;
+try {
+  const explicitEnglish = new URLSearchParams(location.search).get("lang") === "en";
+  if (!spanish && !explicitEnglish && localStorage.getItem("rwb-language") === "es") {
+    location.replace("es.html" + location.hash);
+  } else {
+    localStorage.setItem("rwb-language", spanish ? "es" : "en");
+  }
+} catch (_) {}
 const menu = document.querySelector(".menu");
 const nav = document.querySelector("nav");
 menu.addEventListener("click", () => {
@@ -16,8 +26,8 @@ inquiry.addEventListener("submit", async event => {
   const button = inquiry.querySelector('button[type="submit"]');
   if (button.disabled) return;
   button.disabled = true;
-  button.textContent = "Sending...";
-  status.textContent = "Sending your inquiry...";
+  button.textContent = tr("Sending...", "Enviando...");
+  status.textContent = tr("Sending your inquiry...", "Enviando tu consulta...");
   try {
     const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
       method: "POST",
@@ -30,14 +40,14 @@ inquiry.addEventListener("submit", async event => {
       })
     });
     if (!response.ok) throw new Error("Email service returned " + response.status);
-    status.textContent = "Thank you! Your inquiry has been submitted successfully.";
+    status.textContent = tr("Thank you! Your inquiry has been submitted successfully.", "¡Gracias! Tu consulta se ha enviado correctamente.");
     inquiry.reset();
   } catch (error) {
     console.error("Inquiry delivery failed:", error);
-    status.textContent = "Your inquiry could not be sent. Please try again or contact us directly by email.";
+    status.textContent = tr("Your inquiry could not be sent. Please try again or contact us directly by email.", "No se pudo enviar tu consulta. Inténtalo de nuevo o contáctanos por correo electrónico.");
   } finally {
     button.disabled = false;
-    button.textContent = "Send inquiry ↗";
+    button.textContent = tr("Send inquiry ↗", "Enviar consulta ↗");
   }
 });
 
