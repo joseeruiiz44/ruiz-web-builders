@@ -31,10 +31,6 @@ export function mountMascot(bot){
  const arms=[],legs=[];
  for(const side of [-1,1]){const arm=new T.Group();arm.position.set(side*.43,-.28,0);root.add(arm);ball(arm,gold,0,0,0,.14,.14,.14);ball(arm,white,side*.15,-.17,0,.15,.25,.15);ball(arm,gold,side*.19,-.35,0,.13,.12,.13);ball(arm,white,side*.21,-.44,.04,.15,.15,.14);arms.push(arm);
  const leg=new T.Group();leg.position.set(side*.23,-.83,0);root.add(leg);ball(leg,gold,0,-.08,0,.13,.18,.13);ball(leg,white,0,-.24,.08,.22,.16,.28);ball(leg,gold,0,-.34,.08,.19,.07,.24);legs.push(leg)}
- const laptop=new T.Group();laptop.position.set(.03,-.72,.48);root.add(laptop);
- const lid=new T.Mesh(new T.BoxGeometry(.66,.43,.045),black);lid.rotation.x=-.15;lid.position.y=.12;laptop.add(lid);
- const trim=new T.Mesh(new T.BoxGeometry(.69,.035,.33),gold);trim.position.set(0,-.12,-.11);laptop.add(trim);
- const mark=new T.Mesh(new T.PlaneGeometry(.17,.17),new T.MeshBasicMaterial({map:tex,transparent:true,color:0xffcc55}));mark.position.set(0,.12,.03);laptop.add(mark);
  renderer.domElement.style.cssText='width:100%;height:100%;position:relative;z-index:1;display:block';bot.replaceChildren(renderer.domElement);
  const start=performance.now();let raf;
  function frame(now){if(!bot.isConnected){renderer.dispose();target.dispose();pm.dispose();return}const t=(now-start)/1000;const flying=t<3.55;const wave=Math.max(0,t-3.55);
