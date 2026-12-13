@@ -14,3 +14,17 @@
 @keyframes intro-rise{to{opacity:1;transform:translateY(0)}}
 @keyframes intro-fade{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}.intro-line,.intro-monogram,.intro-name,.intro-tagline{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* Ruiz 2.0 */
+:root{--bg:#08050e;--panel:#130b20;--gold:#c9a45c;--gold2:#f0d18a;--white:#faf7ff;--muted:#c3b8d2;--line:#50316b}
+.header{background:#090610f5;border-bottom:1px solid #a64cff;box-shadow:0 0 18px #9b31ff44;padding:0 4%}
+nav a:hover{color:#e3baff}.nav-cta,.button{border:1px solid #d7a5ff;border-radius:14px;background:linear-gradient(135deg,#7620c9,#a900ee);color:white;box-shadow:0 0 14px #a020ff66}.button:hover{background:#8420d2;color:white}
+.hero{min-height:540px;padding:70px 5%;background:radial-gradient(ellipse at center,#30134c,#08050e 75%)}
+.hero-copy{width:100%;max-width:none;text-align:center}.hero-copy>p{margin:20px auto;color:var(--muted)}.hero .actions{justify-content:center}.hero-art,.hero-foot,.hero .proof{display:none}
+.hero h1{font-size:clamp(36px,5vw,76px);letter-spacing:-2px}.hero h1 em{color:#e0b6ff}
+.ruiz-stage{display:grid;grid-template-columns:1fr 1.05fr .85fr;align-items:center;gap:12px;width:100%}.ruiz-stage img{width:100%;height:auto;display:block;border-radius:16px}.ruiz-stage img[hidden]{display:none}.ruiz-stage .hero-copy{min-width:0}.ruiz-logo{max-width:460px;margin:auto}.ruiz-stage .hero-copy:has(.ruiz-logo:not([hidden])) h1{font-size:clamp(20px,2vw,32px);letter-spacing:0}
+.intro,.about,.work,.section,.contact{background:linear-gradient(135deg,#0c0714,#160b24);padding-top:70px;padding-bottom:70px}
+.services{gap:16px;border:0}.services article{border:1px solid #9951ce;border-radius:16px;background:radial-gradient(ellipse at top,#351052,#100919 75%);box-shadow:0 0 18px #a020ff22;transition:transform .2s,box-shadow .2s}.services article:hover{transform:translateY(-4px);box-shadow:0 0 24px #a020ff66}.symbol{color:#d894ff}.visual{background:radial-gradient(ellipse,#45166b,#100919);border-color:#a64cff}.contact input,.contact select,.contact textarea{background:#150c21;border-color:#654080;border-radius:8px}.intro-screen{background:radial-gradient(ellipse,#281044,#050308)}section[id]{scroll-margin-top:95px}
+@media(max-width:900px){.ruiz-stage{grid-template-columns:1fr 1fr}.ruiz-stage .hero-copy{grid-column:1/-1;grid-row:1}.hero{min-height:0}.ruiz-stage>img{max-height:350px;object-fit:contain}}
+@media(max-width:650px){.hero{padding:45px 6%}.ruiz-stage{gap:8px}.hero h1{font-size:38px}.services{grid-template-columns:1fr}.header nav{background:#100819}}
+@media(prefers-reduced-motion:reduce){.services article{transition:none}}
