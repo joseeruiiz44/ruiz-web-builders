@@ -28,3 +28,18 @@ nav a:hover{color:#e3baff}.nav-cta,.button{border:1px solid #d7a5ff;border-radiu
 @media(max-width:900px){.ruiz-stage{grid-template-columns:1fr 1fr}.ruiz-stage .hero-copy{grid-column:1/-1;grid-row:1}.hero{min-height:0}.ruiz-stage>img{max-height:350px;object-fit:contain}}
 @media(max-width:650px){.hero{padding:45px 6%}.ruiz-stage{gap:8px}.hero h1{font-size:38px}.services{grid-template-columns:1fr}.header nav{background:#100819}}
 @media(prefers-reduced-motion:reduce){.services article{transition:none}}
+
+/* Unified cinematic composition */
+.hero{padding:0;min-height:0;background:#08050e;overflow:hidden}
+.ruiz-stage{position:relative;display:grid;grid-template-columns:31% 38% 31%;gap:0;min-height:clamp(340px,38vw,570px);isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#30104d 0%,#100719 48%,#050308 85%)}
+.ruiz-stage>img{height:100%;width:100%;object-fit:cover;border-radius:0;align-self:stretch;max-height:none;min-height:0;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 77%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 77%,transparent 100%)}
+.ruiz-stage>img:first-child{object-position:35% center;mask-image:linear-gradient(to right,#000 65%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 65%,transparent 100%)}
+.ruiz-stage>img:last-child{object-position:70% center;mask-image:linear-gradient(to left,#000 62%,transparent 100%);-webkit-mask-image:linear-gradient(to left,#000 62%,transparent 100%)}
+.ruiz-stage .hero-copy{grid-column:2;grid-row:1;align-self:center;padding:22px 0;z-index:2}
+.ruiz-stage .ruiz-logo{width:100%;max-width:600px;border-radius:0;mix-blend-mode:lighten;mask-image:radial-gradient(ellipse,#000 54%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse,#000 54%,transparent 78%)}
+.ruiz-stage .hero-copy:has(.ruiz-logo:not([hidden])) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero-copy>p{font-size:clamp(12px,1.25vw,18px);line-height:1.65;margin:8px auto 15px;color:#fff}
+.hero .actions{gap:12px;margin-top:16px}.hero .quiet{border:1px solid #b17aff;border-radius:12px;padding:13px 15px}
+#services{padding:32px 5% 45px}#services .split{margin:10px 0 20px}#services .split h2{font-size:clamp(24px,3vw,40px)}.services article{min-height:180px;padding:16px}.services .symbol{margin:10px 0;font-size:32px}.services h3{margin:8px 0}.services p{margin:8px 0}
+#home+.intro{padding:38px 5%}#home+.intro .split{margin:12px 0}
+@media(max-width:650px){.ruiz-stage{grid-template-columns:1fr 1fr;min-height:0}.ruiz-stage .hero-copy{grid-column:1/-1;grid-row:1;padding:20px 16px}.ruiz-stage .ruiz-logo{max-width:340px}.ruiz-stage>img{height:220px;object-fit:contain}.ruiz-stage>img:first-child,.ruiz-stage>img:last-child{mask-image:linear-gradient(#000 75%,transparent);-webkit-mask-image:linear-gradient(#000 75%,transparent)}}
